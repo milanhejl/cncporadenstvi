@@ -24,7 +24,7 @@ Příkaz `pnpm test` pracuje s již sestavenou složkou `dist/`. Prověřuje int
 
 ## Cloudflare Pages
 
-Pro sestavení ze zdrojů připojte v Pages soukromý repozitář s projektem včetně původních podkladů. Dodržte podmínky v [přehledu licencí](LICENSES.md).
+Pro sestavení ze zdrojů připojte v Pages soukromý repozitář s projektem včetně obou souborů WebP v `src/assets/`. Složka `materials/` je lokální a pro sestavení není potřeba. Dodržte podmínky v [přehledu licencí](LICENSES.md).
 
 | Nastavení | Hodnota |
 | --- | --- |
@@ -56,5 +56,5 @@ Po nasazení zkontrolujte návratové kódy pro úvod, vnitřní stránky a nezn
 
 - V `src/content.ts` jsou kontakty, popis služeb, stroje a řídicí systémy. Při změně kontaktů upravte rovněž popis stránky v `src/pages/kontakt.astro` a kontrolní údaje v testu.
 - Komponenty a rozvržení jsou v `src/components/` a `src/layouts/`, společné styly v `src/styles/site.css`.
-- Originály podkladů jsou v `materials/`. Fotografie použitá pro frézování se před sestavením automaticky ořízne pod značkou výrobce. Postup a licenční zdroje uvádí [LICENSES.md](LICENSES.md).
-- Složky `src/generated/`, `public/licenses/` a `dist/` vznikají automaticky. Ruční úpravy těchto kopií se při příštím sestavení přepíšou.
+- Při změně originálů v `materials/` ověřte výřez frézy ve skriptu a spusťte lokálně `node scripts/prepare-photos.mjs`. Zkontrolujte výsledek a zahrňte změny v `src/assets/` do commitu. Postup a licenční zdroje uvádí [LICENSES.md](LICENSES.md).
+- Složky `public/licenses/` a `dist/` vznikají automaticky. Ruční úpravy těchto kopií se při příštím sestavení přepíšou.

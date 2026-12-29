@@ -1,7 +1,7 @@
 ---
 import {Picture} from 'astro:assets';
-import mill from '../generated/frezovani.png';
-import turn from '../../materials/felixdesignstudio-metal-4749540_1920.jpg';
+import mill from '../assets/frezovani.webp';
+import turn from '../assets/soustruzeni.webp';
 interface Props { type: 'mill' | 'turn'; priority?: boolean; sizes?: string; }
 const {type, priority = false, sizes = '(max-width: 840px) 90vw, (max-width: 1350px) 46vw, 630px'} = Astro.props;
 ---

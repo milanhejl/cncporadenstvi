@@ -15,7 +15,7 @@ Oba soubory v adresáři `materials/` jsem porovnal s náhledy o šířce 1 280 
 - [gefrorene_wand, fotografie č. 1151344](https://pixabay.com/photos/milling-machining-industry-1151344/), zveřejněna 21. ledna 2016.
 - Zdrojový soubor `gefrorene_wand-cnc-1151344_1920.jpg` má SHA-256 `0164a1b32739618f07bf015790fd39e0c86cae6333cfbd0c06443389208353f8`.
 - Podle oddílu 4 [podmínek Pixabay](https://pixabay.com/service/terms/) se na obsah zveřejněný před 9. lednem 2019 vztahuje [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Umožňuje komerční použití a úpravy zdarma.
-- Při sestavení se použije pouze spodních 888 px fotografie. Horní část s označením výrobce zůstává mimo web. Soubor s jiným obsahem nebo rozměry vyžaduje novou kontrolu výřezu.
+- Při místní přípravě WebP se použije pouze spodních 888 px fotografie. Horní část s označením výrobce zůstává mimo web. Soubor s jiným obsahem nebo rozměry vyžaduje novou kontrolu výřezu.
 
 Fotografie jsou ilustrační. Neprokazují vlastnictví konkrétního stroje ani spolupráci s jeho výrobcem. Podmínky Pixabay upozorňují, že licence k fotografii sama o sobě nezajišťuje případná práva třetích stran. Při dalším použití zkontrolujte [omezení licence](https://pixabay.com/service/license-summary/). Pro veřejný web publikujte pouze výstup v `dist/`. Původní JPG ponechte v neveřejném úložišti zdrojů.
 
