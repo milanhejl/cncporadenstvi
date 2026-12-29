@@ -52,6 +52,7 @@ if (service) graph.push({
       <meta name="twitter:card" content="summary_large_image" />
       <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph})} />
     </>}
+    <slot name="head" />
   </head>
   <body hx-ext="preload">
     <a class="skip" href="#obsah">Přejít na obsah</a>
