@@ -1,0 +1,10 @@
+node_modules/
+.astro/
+dist/
+.wrangler/
+.env*
+.DS_Store
+src/generated/
+public/licenses/
+artifacts/
+/materials/

@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import Contacts from '../components/Contacts.astro';
+import Gallery from '../components/Gallery.astro';
+import Photo from '../components/Photo.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import Icon from '../components/Icon.astro';
+import { services, systems } from '../content';
+const icons = ['optimize', 'code', 'training'] as const;
+---
+<Page title="CNC poradenství, programování a školení | Blanensko" description="Pomohu vám se seřizováním, optimalizací CNC obrábění, programováním v ISO kódu a školením obsluhy. Přes 30 let praxe. Blanensko i práce na dálku.">
+  <div class="hero drawing">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <p class="label">Více než 30 let praxe</p>
+        <h1>CNC poradenství<br/>a programování</h1>
+        <p class="lead">Pomohu vám zkrátit časy obrábění, odladit programy v&nbsp;ISO&nbsp;kódu a&nbsp;zaškolit obsluhu přímo u&nbsp;stroje.</p>
+        <Contacts compact />
+        <p class="location"><Icon name="pin" size={17}/> Blanensko <span>·</span> Programování i na dálku</p>
+      </div>
+      <Gallery/>
+    </div>
+  </div>
+  <section class="wrap block" id="sluzby">
+    <p class="label">Služby</p>
+    <h2>S čím vám mohu pomoci</h2>
+    <div class="cards" preload="mouseover">
+      {services.map((s,i) => <a class="card" href={`/${s.slug}/`}>
+        <div class="card-top"><Icon name={icons[i]} size={38}/><Icon name="diagonal" size={23}/></div>
+        <h3>{s.name}</h3>
+        <p>{s.description}</p>
+      </a>)}
+    </div>
+  </section>
+  <section class="wrap feature">
+    <div class="media"><Photo type="mill" /></div>
+    <div>
+      <p class="label">Stroje a technologie</p>
+      <h2>Od soustruhů po vícekanálová centra</h2>
+      <p>Pracuji s řídicími systémy {systems.slice(0,-1).join(', ')} i se staršími systémy {systems.at(-1)}.</p>
+      <a class="more" href="/stroje-a-technologie/" preload="mouseover">Přehled strojů a systémů <Icon name="arrow"/></a>
+    </div>
+  </section>
+  <ContactStrip/>
+</Page>

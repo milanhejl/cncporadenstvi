@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="-260 -260 520 520" fill="none" stroke="#525961" stroke-width="1">
+ <defs>
+  <g id="bore">
+   <circle cy="-146" r="20"/><circle cy="-146" r="14"/><path stroke-width=".7" d="M0-175v58m-28-29h56"/>
+  </g>
+  <g id="arc">
+   <path d="M42-155a160 160 0 0 1 77 48l-26 27a123 123 0 0 0-60-39Z"/>
+   <path d="M44-150a156 156 0 0 1 70 43l-21 22a128 128 0 0 0-55-37Z" stroke-width=".6"/>
+  </g>
+  <g id="part"><use href="#bore"/><use href="#arc" transform="rotate(-7)"/></g>
+  <g id="half">
+   <use href="#part"/><use href="#part" transform="rotate(45)"/><use href="#part" transform="rotate(90)"/><use href="#part" transform="rotate(135)"/>
+  </g>
+  <marker id="arrow" markerWidth="12" markerHeight="6" refX="10" refY="3" orient="auto-start-reverse"><path fill="#525961" d="M0 1 10 3 0 5Z"/></marker>
+ </defs>
+ <circle r="186"/><circle r="180"/><circle r="174" stroke-width=".6"/>
+ <circle r="146" stroke-dasharray="17 4 2 4"/><circle r="110"/><circle r="106"/><circle r="81"/>
+ <circle r="76"/><circle r="65" stroke-dasharray="6 4"/>
+ <path d="M-14-51a53 53 0 1 0 28 0v-10h-28Z"/>
+ <use href="#half"/><use href="#half" transform="rotate(180)"/>
+ <g stroke-width=".8">
+  <path d="M-250 0h500M0-244v494M-160-160l320 320M-160 160l320-320" stroke-dasharray="24 4 3 4"/>
+  <path d="M-186-10v-209M186-10v-209M10-186h207M10 186h207M-136 136l-67 67h-50M12-146h230m-232 292h232"/>
+  <g marker-start="url(#arrow)" marker-end="url(#arrow)">
+   <path d="M-186-210h372"/><path d="M207-186v372"/><path d="M233-146v292"/>
+   <path d="M141-141a199 199 0 0 0-141-58"/>
+  </g>
+ </g>
+ <g fill="#525961" stroke="none" font-family="monospace" font-size="13">
+  <text x="-22" y="-216">Ø 186</text><text x="54" y="-191" transform="rotate(4)">45°</text>
+  <text transform="rotate(-90)" x="-20" y="201">Ø 186</text><text transform="rotate(-90)" x="-19" y="227">Ø 146</text>
+ </g>
+</svg>

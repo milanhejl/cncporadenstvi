@@ -1,0 +1,35 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+---
+<section class="gallery" aria-label="Ukázky obrábění" aria-roledescription="karusel">
+  <div class="window">
+    <figure>
+      <Photo type="turn" priority />
+      <figcaption><span>01</span> Soustružení</figcaption>
+    </figure>
+    <figure hidden>
+      <Photo type="mill" />
+      <figcaption><span>02</span> Frézování</figcaption>
+    </figure>
+    <div class="controls" hidden>
+      <button aria-label="Předchozí fotografie"><Icon name="back" size={21}/></button>
+      <button aria-label="Další fotografie"><Icon name="arrow" size={21}/></button>
+    </div>
+  </div>
+  <span class="sr" aria-live="polite"></span>
+</section>
+<script>
+  const gallery = document.querySelector('.gallery')!;
+  const slides = [...gallery.querySelectorAll('figure')];
+  gallery.querySelector<HTMLElement>('.controls')!.hidden = false;
+  let index = 0;
+  gallery.querySelectorAll('button').forEach((button, n) => {
+    button.onclick = () => {
+      slides[index].hidden = true;
+      index = (index + (n ? 1 : -1) + slides.length) % slides.length;
+      slides[index].hidden = false;
+      gallery.querySelector('.sr')!.textContent = slides[index].querySelector('figcaption')!.textContent;
+    };
+  });
+</script>

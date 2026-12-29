@@ -1,0 +1,13 @@
+---
+import {business} from '../content';
+import Icon from './Icon.astro';
+const { compact = false } = Astro.props;
+---
+<div class:list={['contacts', {compact}]}>
+  <a href={`tel:${business.phone.replaceAll(' ', '')}`} class="button">
+    <Icon name="phone" />{compact ? 'Zavolat' : business.phone}
+  </a>
+  <a href={`mailto:${business.email}`} class="button">
+    <Icon name="mail" />{compact ? 'Napsat e-mail' : business.email}
+  </a>
+</div>

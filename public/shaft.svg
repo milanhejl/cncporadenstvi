@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" fill="none" stroke="#545c65">
+ <defs>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" /></pattern>
+  <marker id="arr" markerWidth="12" markerHeight="6" refX="10" refY="3" orient="auto-start-reverse"><path fill="#545c65" d="M0 1 10 3 0 5Z"/></marker>
+  <g id="section">
+   <path fill="url(#hatch)" d="M37 145v-30l5-5h93v-7h23V74l5-5h36v35h42V86h13v-6h90v6h12v18h27v-8h80l8 8v14h70l6 6v21h-95v-9H235v-9h-47v9h-30v9Z"/>
+   <path d="M42 110v35m93-35v35m23-42v33m5-67v67m36-67v58m42-23v32m13-50v50m90-50v50m12-32v32m27-32v32m80-40v49m8-27v27m70-27v27"/>
+  </g>
+ </defs>
+ <use href="#section"/><use href="#section" transform="translate(0 320) scale(1 -1)"/>
+ <path d="M37 145v30m510-30v30M188 136v48m47-48v48m217-39v30M199 127v66m-41-57v48"/>
+ <g stroke-width=".7">
+  <path d="M0 160h596" stroke-dasharray="25 4 3 4"/>
+  <path d="M37 105V12m121 55V12m41 55V12m55 64V38m90 38V12m127 86V38m76 74V12M29 110H9m20 100H9m544-86h36m-36 72h36M37 216v76m121-35v35m389-90v90"/>
+  <g marker-start="url(#arr)" marker-end="url(#arr)">
+   <path d="M37 23h121m41 0h145m0 0h203M158 49h41m55 0h90m0 0h127M18 110v100m558-86v72M37 282h510"/>
+  </g>
+ </g>
+ <g fill="#545c65" stroke="none" font-size="12" font-family="monospace">
+  <text x="87" y="18">121</text><text x="261" y="18">145</text><text x="435" y="18">203</text>
+  <text x="171" y="44">41</text><text x="292" y="44">90</text><text x="397" y="44">127</text><text x="283" y="277">510</text>
+  <text transform="rotate(-90)" x="-176" y="13">Ø100</text><text transform="rotate(-90)" x="-175" y="571">Ø72</text>
+ </g>
+</svg>

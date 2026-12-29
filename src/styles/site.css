@@ -1,0 +1,279 @@
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
+
+:root {
+  --ink: #141516;
+  --text: #414449;
+  --muted: #55595f;
+  --line: #d7d9da;
+  --paper: #f7f8f8;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font: 16px/1.55 'IBM Plex Sans Variable', Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, h3, p, dl, dd, ul { margin: 0 }
+body { display: flex; flex-direction: column; min-height: 100svh }
+main { flex: 1 }
+img, picture, svg { display: block }
+img { max-width: 100% }
+button, summary { cursor: pointer; color: inherit; font: inherit }
+button { padding: 0; border: 0; background: transparent }
+a { color: inherit; text-decoration: none }
+a, button, summary { touch-action: manipulation }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid #1666bf; outline-offset: 4px }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { position: absolute; z-index: 20; background: white; top: 8px; left: 8px; padding: 10px }
+.wrap { width: min(86%, 1260px); margin-inline: auto }
+.block { padding-block: clamp(56px, 5.5vw, 90px) }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.05em; font-weight: 610; text-wrap: balance }
+h1 { font-size: clamp(2.5rem, 4.65vw, 4.65rem) }
+h2 { font-size: clamp(2rem, 3.2vw, 3rem) }
+h3 { font-size: clamp(1.38rem, 1.85vw, 1.74rem); letter-spacing: -.035em }
+p { color: var(--text); font-size: 1.09rem; max-width: 58ch }
+p + p { margin-top: 1em }
+.label {
+  display: flex; align-items: center; gap: 12px; color: var(--ink);
+  font: 600 .8rem/1.35 var(--mono); letter-spacing: .095em;
+  text-transform: uppercase; margin-bottom: 18px;
+}
+.label::before {
+  content: ''; width: 18px; height: 14px; margin-inline: 3px 1px;
+  transform: skewX(-23deg); background: repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px);
+}
+.lead { font-size: clamp(1.125rem, 1.45vw, 1.35rem); line-height: 1.54; letter-spacing: -.014em }
+.button {
+  background: var(--ink); color: white; border-radius: 5px;
+  padding: 0 24px; min-height: 54px; display: inline-flex; gap: 11px;
+  align-items: center; justify-content: center; font-weight: 550; line-height: 1.2;
+  transition: background .2s, transform .2s;
+}
+.button:hover { background: #35383a; transform: translateY(-2px) }
+.button:active { transform: none }
+.more { display: inline-flex; align-items: center; gap: 14px; padding-block: 8px; border-bottom: 1px solid; margin-top: 22px; font-weight: 560 }
+.more svg, .card-top svg:last-child, .detail nav svg { transition: transform .2s }
+.more:hover svg { transform: translateX(4px) }
+
+/* Navigation */
+.site-header { position: relative; z-index: 3; background: white; border-bottom: 1px solid var(--line) }
+.bar, .brand, .bar nav, summary, footer .wrap { display: flex; align-items: center }
+.bar { min-height: 86px; justify-content: space-between; gap: 26px }
+.brand { gap: 11px; font-size: 1.45rem; font-weight: 540; letter-spacing: -.055em; line-height: 1; white-space: nowrap }
+.brand b { font-weight: 740 }
+.bar nav { gap: clamp(24px, 3vw, 50px); font-weight: 510; font-size: 1rem }
+.bar nav > a, summary { padding-block: 12px; position: relative }
+.bar nav > a::after, summary::after {
+  content: ''; position: absolute; inset: auto 0 3px; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s;
+}
+.bar nav > :is(a:hover, [aria-current])::after, summary:is(:hover, .active)::after, details[open] summary::after { transform: scaleX(1) }
+.dropdown { position: relative }
+summary { gap: 6px; list-style: none }
+summary::-webkit-details-marker { display: none }
+details[open] summary svg { transform: rotate(180deg) }
+.dropdown div {
+  position: absolute; top: calc(100% + 10px); left: -20px; min-width: 255px;
+  padding: 8px; background: white; border: 1px solid var(--line);
+  box-shadow: 0 8px 26px #14161712; border-radius: 5px;
+}
+.dropdown a { display: block; padding: 12px; border-radius: 3px }
+.dropdown a:hover, .dropdown [aria-current] { background: #eef0f1 }
+.contact-link { min-height: 44px; padding: 0 22px; gap: 16px }
+.toggle { display: none }
+.crumb { display: flex; gap: 15px; color: var(--muted); font-size: .9rem; padding-top: 28px }
+.crumb a:hover, footer a:not(.brand):hover { text-decoration: underline }
+
+/* Drawing sheet */
+.drawing {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-block: 1px solid var(--line); background-color: var(--paper);
+  background-image: linear-gradient(90deg,#323d4908 1px,transparent 1px),linear-gradient(#323d4908 1px,transparent 1px);
+  background-size: 40px 40px; background-position: center;
+}
+.drawing::before, .drawing::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  background: url('/flange.svg') center / contain no-repeat;
+  width: 540px; aspect-ratio: 1; right: -210px; top: -190px; opacity: .24;
+}
+.drawing::after { background-image: url('/shaft.svg'); aspect-ratio: 2; width: 660px; left: calc(50% - 360px); top: auto; bottom: -201px; opacity: .22; mask-image: linear-gradient(110deg, transparent 7%, black 38%) }
+.hero { border-top: 0 }
+.hero-grid {
+  display: grid; align-items: center; grid-template-columns: 1fr 1.04fr;
+  gap: 4.3%; padding-block: clamp(52px, 5.2vw, 82px);
+}
+.intro { padding-bottom: 4px }
+.intro .label { margin-bottom: 24px }
+.intro h1 { font-size: clamp(2rem, 5.02vw, 4.62rem); letter-spacing: -.05em; line-height: 1.035; font-weight: 630 }
+.intro .lead { max-width: 44ch; margin-top: 24px; text-wrap: pretty }
+.contacts { display: flex; gap: 12px; flex-wrap: wrap }
+.compact { margin-top: 32px }
+.compact .button { min-width: 166px }
+.location { display: flex; align-items: center; gap: 8px; font-size: .93rem; margin-top: 21px; color: var(--muted) }
+.location span { margin-inline: 2px }
+.gallery { position: relative; min-width: 0 }
+.gallery::before, .gallery::after {
+  content: ''; position: absolute; width: 15px; height: 15px;
+  background: linear-gradient(#777,#777) center / 100% 1px no-repeat, linear-gradient(#777,#777) center / 1px 100% no-repeat;
+}
+.gallery::before { top: -19px; left: -19px }
+.gallery::after { bottom: -19px; right: -19px }
+.window, .media { overflow: hidden; background: #21262b; clip-path: polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%) }
+.window { position: relative; width: 100%; aspect-ratio: 1.285; min-height: 410px }
+figure { position: absolute; inset: 0 }
+figure::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #090d13ba) }
+picture, picture img { height: 100%; width: 100% }
+picture img { object-fit: cover; object-position: center }
+picture img.mill { object-position: 63% 0 }
+figcaption, .controls { position: absolute; bottom: 24px; display: flex; align-items: center; color: white; z-index: 1 }
+figcaption { left: 28px; height: 43px; gap: 14px; font: 500 .81rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em }
+figcaption span { display: flex; align-items: center; gap: 14px }
+figcaption span::after { content: ''; width: 42px; height: 1px; background: #fffc }
+.controls { right: 26px; gap: 8px }
+.controls button {
+  width: 43px; height: 43px; display: grid; place-items: center;
+  border: 1px solid #ffffff96; border-radius: 50%; background: #0002;
+  transition: color .2s, background .2s;
+}
+.controls button:hover { color: var(--ink); background: white }
+.controls button:focus-visible { outline-color: white }
+
+/* Services and inner pages */
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin-top: 37px }
+.card {
+  padding: clamp(24px, 2.25vw, 36px); border-radius: 6px; border: 1px solid var(--line);
+  transition: background .2s, border-color .2s;
+}
+.card:hover { background: var(--paper); border-color: #8d9297 }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px }
+.card-top svg:first-child { stroke-width: 1.4 }
+.card:hover .card-top svg:last-child, .detail nav a:hover svg { transform: translate(3px,-3px) }
+.card p { font-size: 1.02rem; margin-top: 14px }
+.feature, .detail, .strip .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center }
+.feature:not(.block) { padding-bottom: clamp(50px, 6vw, 100px) }
+.feature h2 + p, .feature h1 + p, .strip h2 + p { margin-top: 22px }
+.media { aspect-ratio: 1.55 }
+.subhead { padding-top: 48px }
+.subhead h1 { font-size: clamp(2.4rem, 4vw, 3.9rem) }
+.detail { grid-template-columns: minmax(0,1.8fr) minmax(290px,1fr); align-items: start; padding-block: 55px 85px; border-top: 1px solid var(--line) }
+.detail h2, .contact-page .card h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); letter-spacing: -.035em }
+.topic + .topic { margin-top: 36px }
+.topic p { margin-top: 12px }
+.detail nav a { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); font-weight: 520 }
+dl, .systems { margin-top: 24px }
+dl div, .systems li { padding-block: 14px; border-top: 1px solid var(--line) }
+dt, .systems li { font-size: 1.15rem; font-weight: 560 }
+dd { color: var(--text) }
+.systems { list-style: none; padding: 0 }
+.contact-page { padding-block: 50px 70px }
+.contact-page .cards { grid-template-columns: 1fr 1fr }
+address { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 28px; font-style: normal }
+.strip .wrap { grid-template-columns: 1fr auto; padding-block: 70px; gap: 4% }
+.strip .contacts { justify-content: end }
+.strip::before, #o-mne::before { opacity: .14 }
+.strip::after, #o-mne::after { display: none }
+.strip p { max-width: 50ch }
+footer .wrap { padding-block: 34px; gap: 24px; justify-content: space-between }
+footer .brand { font-size: 1.2rem }
+footer img { width: 35px; height: auto }
+footer p, footer a:not(.brand) { font-size: .92rem }
+footer a:not(.brand) { font-weight: 550 }
+
+@media (max-width: 1160px) {
+  .wrap { width: 90% }
+  .hero-grid { gap: 3% }
+  .intro h1 { font-size: 5.3vw }
+  .strip .contacts { flex-direction: column; justify-self: center }
+  .strip .wrap { grid-template-columns: 1.4fr 1fr }
+  .cards { gap: 14px }
+}
+@media (min-width: 841px) and (max-width: 1160px) {
+  .hero::after { left: 32%; bottom: -230px; mask-image: linear-gradient(110deg,transparent 11%,black 37%) }
+  .controls { right: 16px }
+  figcaption { left: 20px; font-size: .73rem }
+  figcaption span::after { width: 26px }
+}
+@media (max-width: 960px) {
+  .bar { min-height: 74px; gap: 14px }
+  .bar nav { gap: 18px; font-size: .94rem }
+  .brand { font-size: 1.25rem; gap: 8px }
+  .brand img { width: 36px; height: auto }
+  .contact-link { padding-inline: 16px; gap: 10px }
+  .card { padding: 22px }
+  .compact .button { min-width: 0; padding-inline: 21px }
+  .gallery::before { top: -17px; left: -11px }
+  .detail { gap: 5% }
+}
+@media (max-width: 840px) {
+  .toggle { order: 2; display: block; margin-right: -8px }
+  .toggle summary { display: grid; padding: 0; border-top: 0; place-items: center; width: 42px; height: 44px }
+  .toggle:not([open]) svg:last-child, .toggle[open] svg:first-child { display: none }
+  .bar { flex-wrap: wrap; gap: 0 15px; padding-block: 12px }
+  .contact-link { margin-left: auto }
+  .bar nav { order: 4; width: 100%; display: block; padding-block: 10px; font-size: 1.05rem }
+  .toggle:not([open]) + nav { display: none }
+  .toggle[open] + nav { position: absolute; top: 100%; left: 0; padding-inline: 5%; background: white; box-shadow: 0 14px 18px #13171a12; max-height: calc(100dvh - 74px); overflow: auto }
+  .bar nav > a, summary { display: flex; justify-content: space-between; border-top: 1px solid var(--line) }
+  .bar nav > a::after, summary::after { display: none }
+  .bar nav [aria-current], summary.active { font-weight: 680 }
+  .dropdown div { position: static; border: 0; padding-top: 0; box-shadow: none }
+  .hero-grid, .feature, .detail, .strip .wrap { grid-template-columns: 1fr; gap: 38px }
+  .hero-grid { padding-block: 46px }
+  .intro h1 { font-size: clamp(2rem,10vw,4.7rem) }
+  .intro .lead { max-width: 50ch }
+  .hero::after { bottom: 0; left: -20%; mask-image: none; opacity: .14 }
+  .hero::before { right: -305px; opacity: .13 }
+  .drawing::before { mask-image: linear-gradient(90deg, transparent 10%, black 55%) }
+  .window { min-height: 0; aspect-ratio: 1.6 }
+  .cards, .contact-page .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 26px }
+  .card-top { margin-bottom: 20px }
+  .card p { max-width: none }
+  .strip .wrap, .detail { padding-block: 50px }
+  .strip .contacts { justify-self: start; flex-direction: row }
+  .subhead { padding-top: 38px }
+  .feature:not(.subhead) .media { order: 2 }
+  footer .wrap { flex-wrap: wrap; gap: 14px 24px }
+}
+@media (max-width: 540px) {
+  .bar { gap: 0 7px; min-height: 66px }
+  .bar .brand { font-size: 1.09rem; gap: 6px }
+  .bar .brand img { width: 31px }
+  .contact-link { font-size: .9rem; min-height: 38px; gap: 6px; padding-inline: 12px }
+  .hero-grid { padding-block: 38px 34px; gap: 28px }
+  .label { font-size: .735rem; margin-bottom: 14px }
+  .intro .label { margin-bottom: 18px }
+  .intro h1 { font-size: 10.95vw; line-height: 1.06 }
+  .intro .lead { margin-top: 18px }
+  .lead, p { font-size: 1.04rem }
+  .contacts { gap: 9px }
+  .compact { margin-top: 23px }
+  .button:not(.contact-link) { min-height: 50px; padding-inline: 12px; gap: 8px; flex: 1; white-space: nowrap; font-size: .94rem }
+  .contacts svg { width: 18px }
+  .location { font-size: .84rem; margin-top: 15px; gap: 5px }
+  .gallery::before, .gallery::after { display: none }
+  .window, .media { clip-path: polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%) }
+  .window { aspect-ratio: 1.32 }
+  .controls { right: 14px; bottom: 14px; gap: 7px }
+  .controls button { width: 40px; height: 40px }
+  figcaption { left: 16px; bottom: 14px; height: 40px; font-size: .7rem; gap: 9px }
+  figcaption span { gap: 9px }
+  figcaption span::after { width: 24px }
+  .block { padding-block: 42px }
+  .strip .contacts { width: 100%; flex-direction: column }
+  .subhead h1 { font-size: clamp(2rem, 9.2vw, 2.6rem) }
+  .contact-page .card h2 { font-size: 5.85vw }
+  .contact-page { padding-block: 32px 44px }
+  footer .wrap { flex-direction: column; align-items: start }
+}
+@media (max-width: 375px) {
+  .contact-link svg { display: none }
+  .brand span { font-size: 1rem }
+  .contact-link { padding-inline: 9px }
+  .compact .button { padding-inline: 8px; font-size: .87rem }
+  .location { font-size: .76rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

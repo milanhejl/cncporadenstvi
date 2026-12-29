@@ -1,0 +1,59 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { services } from '../content';
+const current = (url: string) => Astro.url.pathname === url ? 'page' : undefined;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <Brand />
+    <details class="toggle">
+      <summary aria-label="Navigace" aria-controls="nav">
+        <Icon name="menu" size={24}/><Icon name="close" size={24}/>
+      </summary>
+    </details>
+    <nav id="nav" aria-label="Hlavní navigace" preload="mouseover">
+      <a href="/" aria-current={current('/')}>Úvod</a>
+      <details class="dropdown">
+        <summary class:list={{ active: services.some(s => current('/'+s.slug+'/')) }}>Služby <Icon name="down" size={16}/></summary>
+        <div>
+          {services.map(s => <a href={`/${s.slug}/`} aria-current={current(`/${s.slug}/`)}>{s.name}</a>)}
+        </div>
+      </details>
+      <a href="/stroje-a-technologie/" aria-current={current('/stroje-a-technologie/')}>Stroje a technologie</a>
+      <a href="/kontakt/#o-mne">O mně</a>
+    </nav>
+    <a class="button contact-link" href="/kontakt/" aria-current={current('/kontakt/')} preload="mouseover">Kontakt <Icon name="diagonal" size={17} /></a>
+  </div>
+</header>
+<script>
+  import 'htmx.org';
+  import 'htmx-ext-preload';
+
+  const header = document.querySelector('header')!;
+  const toggle = header.querySelector<HTMLDetailsElement>('.toggle')!;
+  const dropdown = header.querySelector<HTMLDetailsElement>('.dropdown')!;
+  function closeMenus() {
+    dropdown.open = false;
+    toggle.open = false;
+  }
+  document.addEventListener('click', event => {
+    const target = event.target as Element;
+    if (!header.contains(target) || target.closest('a')) closeMenus();
+    else if (!dropdown.contains(target)) dropdown.open = false;
+  });
+  document.addEventListener('focusin', e => {
+    if (!header.contains(e.target as Node)) closeMenus();
+    else if (!dropdown.contains(e.target as Node)) dropdown.open = false;
+  });
+  header.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (dropdown.open) {
+      dropdown.open = false;
+      dropdown.querySelector('summary')!.focus();
+    } else if (toggle.open) {
+      closeMenus();
+      toggle.querySelector('summary')!.focus();
+    }
+  });
+</script>

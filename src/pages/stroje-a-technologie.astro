@@ -1,0 +1,30 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../components/Photo.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import { machines, systems } from '../content';
+---
+<Page title="CNC stroje a řídicí systémy | CNC poradenství" description="Přehled strojů pro frézování a soustružení. Pracuji se systémy Sinumerik, Fanuc, Mitsubishi, Haas, Style i Tesla NS660 a NS510." crumb="Stroje a technologie">
+  <div class="wrap feature subhead">
+    <div>
+      <p class="label">Technologie</p>
+      <h1>Stroje a technologie</h1>
+      <p class="lead">Seřizuji a programuji CNC stroje pro frézování i soustružení. Pomohu vám také se staršími stroji a jejich řídicími systémy.</p>
+    </div>
+    <div class="media"><Photo type="mill" priority /></div>
+  </div>
+  <div class="wrap detail">
+    <section>
+      <h2>Typy strojů</h2>
+      <dl>
+        {machines.map(([name,info]) => <div><dt>{name}</dt><dd>{info}</dd></div>)}
+      </dl>
+    </section>
+    <section>
+      <h2>Řídicí systémy</h2>
+      <ul class="systems">{systems.map(s => <li>{s}</li>)}</ul>
+      <a class="more" href="/programovani-cnc/" preload="mouseover">Programování v ISO kódu →</a>
+    </section>
+  </div>
+  <ContactStrip description="Nejste si jistí, jestli pracuji i s vaším strojem? Ozvěte se mi s jeho označením a typem řídicího systému."/>
+</Page>

@@ -1,0 +1,19 @@
+---
+const paths = {
+  arrow: 'M3 12h18m-7-7 7 7-7 7',
+  back: 'M21 12H3m7-7-7 7 7 7',
+  diagonal: 'M5 19 19 5M6 5h13v13',
+  down: 'm6 9 6 6 6-6',
+  phone: 'M7 3H4a2 2 0 0 0-2 2.2A19 19 0 0 0 18.8 22a2 2 0 0 0 2.2-2v-3a2 2 0 0 0-1.6-2l-3.1-.7a2 2 0 0 0-1.9.6l-1.2 1.2a15 15 0 0 1-5.3-5.3l1.2-1.2a2 2 0 0 0 .6-1.9L9 4.6A2 2 0 0 0 7 3Z',
+  mail: 'M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM2.5 6l9.5 7 9.5-7',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  menu: 'M2 7h20M2 17h20',
+  close: 'M4 4l16 16M20 4 4 20',
+  optimize: 'M3 17a10 10 0 1 1 18 0M12 5v2M5 8l1.5 1.5M2 14h2m16 0h2M12 15l5-6M14 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM6 20h12',
+  code: 'm6.5 6-5 6 5 6M17.5 6l5 6-5 6M14.5 3l-5 18',
+  training: 'M2 8.5 12 4l10 4.5L12 13 2 8.5ZM5 10v6q7 6 14 0v-6m3-1.5v8',
+};
+interface Props { name: keyof typeof paths; size?: number }
+const { name, size = 20 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={paths[name]} /></svg>

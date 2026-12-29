@@ -1,0 +1,71 @@
+---
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Brand from '../components/Brand.astro';
+import { business as b, services } from '../content';
+import lathe from '../../materials/felixdesignstudio-metal-4749540_1920.jpg';
+import '../styles/site.css';
+interface Props { title: string; description: string; crumb?: string; error?: boolean; }
+const { title, description, crumb, error = false } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const image = await getImage({src: lathe, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 82});
+const service = services.find(s => Astro.url.pathname === `/${s.slug}/`);
+const provider = {
+  '@type': 'LocalBusiness', '@id': absolute('/#podnikatel'),
+  name: b.brand, legalName: b.name, identifier: b.ico, url: absolute('/'),
+  telephone: b.phone, email: b.email, image: absolute(image.src),
+  address: { '@type': 'PostalAddress', streetAddress: b.street, addressLocality: b.city, postalCode: b.postcode, addressCountry: 'CZ' },
+  areaServed: 'Blanensko',
+};
+const graph: object[] = [provider];
+if (crumb) graph.push({
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Úvod', item: absolute('/') },
+                    { '@type': 'ListItem', position: 2, name: crumb, item: canonical }],
+});
+if (service) graph.push({
+  '@type': 'Service', name: service.title, description, url: canonical,
+  provider: { '@id': provider['@id'] },
+});
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {error ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:locale" content="cs_CZ" />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={b.brand} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={absolute(image.src)} />
+      <meta property="og:image:alt" content="Detail soustružení kovu" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph})} />
+    </>}
+  </head>
+  <body hx-ext="preload">
+    <a class="skip" href="#obsah">Přejít na obsah</a>
+    <Header/>
+    <main id="obsah">
+      {crumb && <nav class="crumb wrap" aria-label="Drobečková navigace"><a href="/" preload="mouseover">Úvod</a><span aria-hidden="true">/</span>{crumb}</nav>}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <Brand />
+        <p>© {new Date().getFullYear()} {b.name} · IČO {b.ico}</p>
+        <a href="/kontakt/" preload="mouseover">Kontaktní údaje</a>
+      </div>
+    </footer>
+  </body>
+</html>

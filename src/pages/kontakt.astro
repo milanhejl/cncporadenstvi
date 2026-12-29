@@ -1,0 +1,36 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { business as b } from '../content';
+---
+<Page title="Kontakt – Milan Hejl | CNC poradenství na Blanensku" description="Zavolejte na +420 724 093 456 nebo napište na milan@cncporadenstvi.cz. Působím na Blanensku, CNC programy řeším i na dálku." crumb="Kontakt">
+  <section class="wrap contact-page">
+    <p class="label">Blanensko a na dálku</p>
+    <h1>Kontakt</h1>
+    <div class="cards">
+      <a class="card" href={`tel:${b.phone.replaceAll(' ', '')}`}>
+        <div class="card-top"><Icon name="phone" size={31}/><Icon name="diagonal"/></div>
+        <h2>{b.phone}</h2>
+        <p>Volat mi můžete kdykoliv v pracovní dny.</p>
+      </a>
+      <a class="card" href={`mailto:${b.email}`}>
+        <div class="card-top"><Icon name="mail" size={31}/><Icon name="diagonal"/></div>
+        <h2>{b.email}</h2>
+        <p>Napište kdykoliv. Odpovím během následujícího pracovního dne.</p>
+      </a>
+    </div>
+  </section>
+  <section class="drawing" id="o-mne">
+    <div class="wrap feature block">
+      <div>
+        <p class="label">O mně</p>
+        <h2>{b.name}</h2>
+        <p>V CNC obrábění se pohybuji přes 30 let. Mám zkušenosti se seřizováním i programováním strojů. Pomohu vám vyřešit složitý díl, zkrátit výrobní cyklus nebo znovu rozjet starší stroj.</p>
+        <p>Působím na Blanensku. Programy připravuji a ladím i na dálku.</p>
+        <address>Sídlo podnikatele<br/>{b.name}, {b.street}, {b.postcode} {b.city}<br/>IČO {b.ico} · Zapsán v živnostenském rejstříku</address>
+      </div>
+      <div class="media"><Photo type="turn" /></div>
+    </div>
+  </section>
+</Page>

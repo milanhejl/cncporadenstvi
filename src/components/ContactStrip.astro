@@ -1,0 +1,14 @@
+---
+import Contacts from './Contacts.astro';
+const { description = 'Popište mi, jaký stroj používáte a s čím potřebujete pomoci.' } = Astro.props;
+---
+<section class="drawing strip">
+  <div class="wrap">
+    <div>
+      <p class="label">Kontakt</p>
+      <h2>Proberme vaši zakázku</h2>
+      <p>{description}</p>
+    </div>
+    <Contacts/>
+  </div>
+</section>

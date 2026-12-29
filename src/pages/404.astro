@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+---
+<Page title="Stránka nenalezena | CNC poradenství" description="Požadovaná stránka není k dispozici." error>
+  <div class="drawing">
+    <div class="wrap block">
+      <p class="label">Chyba 404</p>
+      <h1>Stránku se nepodařilo najít</h1>
+      <a href="/" class="more" preload="mouseover"><Icon name="back"/> Zpět na úvodní stránku</a>
+    </div>
+  </div>
+</Page>

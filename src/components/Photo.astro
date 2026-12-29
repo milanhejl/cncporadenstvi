@@ -1,0 +1,13 @@
+---
+import {Picture} from 'astro:assets';
+import mill from '../generated/frezovani.png';
+import turn from '../../materials/felixdesignstudio-metal-4749540_1920.jpg';
+interface Props { type: 'mill' | 'turn'; priority?: boolean; sizes?: string; }
+const {type, priority = false, sizes = '(max-width: 840px) 90vw, (max-width: 1350px) 46vw, 630px'} = Astro.props;
+---
+<Picture src={type === 'mill' ? mill : turn}
+  alt={type === 'mill' ? 'Frézovací hlava nad povrchem obrobku mezi kovovými třískami' : 'Soustružnický nůž při obrábění rotujícího kovového dílu'}
+  widths={[480, 720, 960, 1280, 1600, 1920]} sizes={sizes}
+  formats={['avif','webp']} fallbackFormat="jpeg" quality={62}
+  loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'}
+  class={type} />

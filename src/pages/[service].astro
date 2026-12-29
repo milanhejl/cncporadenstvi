@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../components/Photo.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../content';
+export function getStaticPaths() {
+  return services.map(service => ({params: {service: service.slug}, props: {service}}));
+}
+const {service} = Astro.props;
+---
+<Page title={`${service.title} | CNC poradenství`} description={service.description} crumb={service.name}>
+  <div class="wrap feature subhead">
+    <div>
+      <p class="label">Služby</p>
+      <h1>{service.title}</h1>
+      <p class="lead">{service.intro}</p>
+    </div>
+    <div class="media"><Photo type={service.photo} priority /></div>
+  </div>
+  <div class="wrap detail">
+    <section>
+      {service.topics.map(([title,text]) => <div class="topic"><h2>{title}</h2><p>{text}</p></div>)}
+    </section>
+    <nav aria-label="Související stránky" preload="mouseover">
+      <p class="label">Další služby</p>
+      {services.filter(s => s.slug !== service.slug).map(s => <a href={`/${s.slug}/`}>{s.name}<Icon name="diagonal"/></a>)}
+      <a href="/stroje-a-technologie/">Stroje a technologie<Icon name="diagonal"/></a>
+    </nav>
+  </div>
+  <ContactStrip description={service.request}/>
+</Page>
