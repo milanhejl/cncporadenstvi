@@ -12,10 +12,10 @@ const canonical = absolute(Astro.url.pathname);
 const image = await getImage({src: lathe, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 82});
 const service = services.find(s => Astro.url.pathname === `/${s.slug}/`);
 const provider = {
-  '@type': 'LocalBusiness', '@id': absolute('/#podnikatel'),
+  '@type': 'Organization', '@id': absolute('/#podnikatel'),
   name: b.brand, legalName: b.name, identifier: b.ico, url: absolute('/'),
   telephone: b.phone, email: b.email, image: absolute(image.src),
-  address: { '@type': 'PostalAddress', streetAddress: b.street, addressLocality: b.city, postalCode: b.postcode, addressCountry: 'CZ' },
+  address: { '@type': 'PostalAddress', streetAddress: b.street, addressLocality: b.city, addressCountry: 'CZ' },
   areaServed: 'Blanensko',
 };
 const graph: object[] = [provider];

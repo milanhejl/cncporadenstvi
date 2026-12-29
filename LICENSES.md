@@ -32,6 +32,6 @@ Instalované balíčky obsahují své licenční podmínky. Sestavení přiklád
 
 ## Texty a grafika
 
-Texty vycházejí z dodaného dokumentu `materials/CNC Poradenství.md`. Předpokládá se oprávnění provozovatele k využití těchto vlastních podkladů. Identifikační údaje vycházejí ze [záznamu ARES pro IČO 64474534](https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/64474534). Názvy řídicích systémů slouží k popisu zkušeností provozovatele.
+Texty vycházejí z dodaného dokumentu `materials/CNC Poradenství.md`. Předpokládá se oprávnění provozovatele k využití těchto vlastních podkladů. Jméno a IČO vycházejí ze [záznamu ARES pro IČO 64474534](https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/64474534). Adresu sídla dodal provozovatel. Názvy řídicích systémů slouží k popisu zkušeností provozovatele.
 
 Značka, ikony a dekorativní technické výkresy byly vytvořeny pro tento web přímo v SVG bez externí sady ikon. Kóty a náčrty slouží pouze jako dekorace.

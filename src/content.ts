@@ -1,9 +1,8 @@
 export const business = {
   brand: 'CNC poradenství',
   name: 'Milan Hejl',
-  street: 'Ústup 11',
-  postcode: '679 74',
-  city: 'Ústup',
+  street: 'Bártova 83/16',
+  city: 'Letovice',
   ico: '64474534',
   phone: '+420 724 093 456',
   email: 'milan@cncporadenstvi.cz',
